@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMANDUB | AI Humanizer & Detector - Make AI Text Undetectable</title>
+    <style>
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #818CF8;
+            --secondary: #10B981;
+            --secondary-dark: #059669;
+            --accent: #F59E0B;
+            --dark: #1E293B;
+            --dark-light: #334155;
+            --light: #F8FAFC;
+            --white: #ffffff;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            color: white;
+            padding: 4rem 5% 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .trust-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--gray-300);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        /* Templates Section */
+        .templates-section {
+            padding: 4rem 5%;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray-500);
+            font-size: 1.1rem;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .template-card {
+            background: var(--light);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .template-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .template-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .template-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .template-card p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Tool Section */
+        .tool-section {
+            padding: 4rem 5%;
+            background: var(--gray-100);
+        }
+
+        .tool-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--gray-100);
+            padding: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.3s;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .content-area {
+            padding: 2rem;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            background: var(--gray-50);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+        }
+
+        .upload-text {
+            text-align: center;
+        }
+
+        .upload-text strong {
+            color: var(--primary);
+        }
+
+        .upload-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            transition: 0.3s;
+            line-height: 1.8;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .word-count {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+
+        .word-count .count {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .word-count.limit-exceeded .count {
+            color: #EF4444;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-btn.secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--gray-300);
+        }
+
+        /* Results Section */
+        .result-box {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border: 1px solid #BAE6FD;
+            border-radius: 16px;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0369A1;
+            margin-bottom: 1rem;
+        }
+
+        .result-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #E0F2FE;
+            line-height: 1.8;
+        }
+
+        .ai-score {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .score-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .score-high {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+        }
+
+        .score-low {
+            background: linear-gradient(135deg, #10B981, #059669);
+        }
+
+        .score-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-details p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 5rem 5%;
+            background: var(--dark);
+            color: white;
+        }
+
+        .pricing-section .section-header h2 {
+            color: white;
+        }
+
+        .pricing-section .section-header p {
+            color: var(--gray-400);
+        }
+
+        .pricing-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 350px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card.premium {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            transform: scale(1.05);
+            position: relative;
+        }
+
+        .card.premium::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .card.premium:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .card-header .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray-400);
+        }
+
+        .card.premium .price span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .features li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: '✓';
+            width: 24px;
+            height: 24px;
+            background: rgba(16, 185, 129, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            flex-shrink: 0;
+        }
+
+        .card-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .card-btn.outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .card-btn.outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .card-btn.fill {
+            background: white;
+            color: var(--primary);
+        }
+
+        .card-btn.fill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 5rem 5%;
+            background: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--gray-200);
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .reviewer-info span {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .modal-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .modal-content p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .price-tag span {
+            font-size: 1rem;
+            color: var(--gray-500);
+            font-weight: 400;
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cancel-link {
+            display: block;
+            margin-top: 1rem;
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .cancel-link:hover {
+            color: var(--gray-700);
+        }
+
+        /* Terms Modal */
+        .terms-modal {
+            max-width: 700px !important;
+        }
+
+        .terms-content {
+            text-align: left;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .terms-content h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .terms-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .terms-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: var(--gray-600);
+        }
+
+        .terms-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .terms-content li {
+            margin-bottom: 0.5rem;
+            color: var(--gray-600);
+        }
+
+        .close-terms {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1.5rem;
+        }
+
+        .close-terms:hover {
+            background: var(--gray-300);
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .card.premium {
+                transform: scale(1);
+            }
+
+            .card.premium:hover {
+                transform: translateY(-10px);
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">H</div>
+            HUMANDUB
+        </a>
+        <nav class="nav-links">
+            <a href="#templates">Templates</a>
+            <a href="#tool">Tools</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+        <div style="display: flex; gap: 1rem;">
+            <button class="nav-btn secondary" onclick="openPaymentModal()">Login</button>
+            <button class="nav-btn" onclick="openPaymentModal()">Get Started</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    150k+ Users Trusted
+                </div>
+                <div class="trust-badge">
+                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    UPTO 99% Accuracy
+                </div>
+                <div class="trust-badge">
+                    <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                    100% Free Trial
+                </div>
+            </div>
+
+            <h1>Transform AI Content into Human-Like Writing</h1>
+            
+            <p class="hero-description">
+                Make your AI-generated content undetectable with our advanced humanizer tool. 
+                Bypass all major AI detectors while maintaining your original message and meaning. 
+                Perfect for students, content creators, and professionals who need authentic-sounding content.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">150K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">Words Processed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">UPTO 99%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section class="templates-section" id="templates">
+        <div class="section-header">
+            <h2>Popular Templates</h2>
+            <p>Choose from our pre-built templates to get started quickly</p>
+        </div>
+
+        <div class="templates-grid">
+            <div class="template-card" onclick="useTemplate('academic')">
+                <div class="template-icon">📚</div>
+                <h3>Academic Essay</h3>
+                <p>Perfect for students - humanize essays, research papers, and assignments</p>
+            </div>
+            <div class="template-card" onclick="useTemplate('blog')">
+                <div class="template-icon">✍️</div>
+                <h3>Blog Post</h3>
+                <p>Create engaging, natural-sounding blog content that ranks well</p>
+            </div>
+            <div class="template-card" onclick="useTemplate('business')">
+                <div class="template-icon">💼</div>
+                <h3>Business Email</h3>
+                <p>Professional emails that sound human and build connections</p>
+            </div>
+            <div class="template-card" onclick="useTemplate('social')">
+                <div class="template-icon">📱</div>
+                <h3>Social Media</h3>
+                <p>Natural captions and posts for all social media platforms</p>
+            </div>
+            <div class="template-card" onclick="useTemplate('product')">
+                <div class="template-icon">🛒</div>
+                <h3>Product Review</h3>
+                <p>Authentic product descriptions and reviews that convert</p>
+            </div>
+            <div class="template-card" onclick="useTemplate('creative')">
+                <div class="template-icon">🎨</div>
+                <h3>Creative Writing</h3>
+                <p>Stories, poems, and creative content with a human touch</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Tool Section -->
+    <section class="tool-section" id="tool">
+        <div class="tool-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('humanize', event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    Humanizer
+                </button>
+                <button class="tab-btn" onclick="switchTab('detect', event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    AI Detector
+                </button>
+            </div>
+
+            <div class="content-area">
+                <div class="file-upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">
+                        <strong>Click to upload</strong> or drag and drop
+                        <span>DOCX, PDF, Word files up to 10MB</span>
+                    </div>
+                    <input type="file" id="fileInput" accept=".docx,.pdf,.doc,.txt" style="display: none;">
+                </div>
+
+                <textarea id="inputText" placeholder="Paste your AI-generated text here to humanize it, or paste any text to check if it was written by AI..."></textarea>
+
+                <div class="controls">
+                    <div class="word-count" id="wordCount">
+                        <span class="count">0</span> / 250 words used
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn secondary" onclick="clearText()">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            Clear
+                        </button>
+                        <button class="action-btn primary" id="processBtn" onclick="processText()">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <span id="btnText">Humanize Text</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="loader" id="loader"></div>
+
+                <div class="result-box" id="resultBox">
+                    <div class="result-header" id="resultHeader">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span id="resultTitle">Result</span>
+                    </div>
+                    <div class="result-content" id="resultContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-header">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Choose the plan that works best for you</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Free</h3>
+                    <div class="price">₹0<span>/month</span></div>
+                </div>
+                <ul class="features">
+                    <li>250 Words per day</li>
+                    <li>Basic Humanizer</li>
+                    <li>AI Detection</li>
+                    <li>Email Support</li>
+                    <li>Standard Processing Speed</li>
+                </ul>
+                <button class="card-btn outline" disabled>Current Plan</button>
+            </div>
+
+            <div class="card premium">
+                <div class="card-header">
+                    <h3>Pro Plan</h3>
+                    <div class="price">₹199<span>/month</span></div>
+                </div>
+                <ul class="features">
+                    <li>Unlimited Words</li>
+                    <li>Advanced Humanizer AI</li>
+                    <li>UP-TO 99% Accurate Detector</li>
+                    <li>Priority Support</li>
+                    <li>Fast Processing</li>
+                    <li>File Formats Supported (PDF,WORD,DOCX)</li>
+                </ul>
+                <button class="card-btn fill" onclick="openPaymentModal()">Upgrade Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <h2>What Our Users Say</h2>
+            <p>Join thousands of satisfied users who trust HUMANDUB</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">SK</div>
+                    <div class="reviewer-info">
+                        <h4>Sarah K.</h4>
+                        <span>Content Writer</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"HUMANDUB has been a game-changer for my content writing business. I can now confidently submit AI-assisted content to clients knowing it will pass all detection tools. Highly recommended!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">MP</div>
+                    <div class="reviewer-info">
+                        <h4>Michael P.</h4>
+                        <span>Graduate Student</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"As a student, I use AI to help with research, but I need my essays to sound authentic. This tool perfectly humanizes the content while maintaining my original ideas. Saved my semester!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">RJ</div>
+                    <div class="reviewer-info">
+                        <h4>Rahul J.</h4>
+                        <span>Digital Marketer</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"The accuracy is incredible. I've tried other tools but this one actually works. My blog posts now rank better and sound more natural. Worth every rupee of the subscription!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">AT</div>
+                    <div class="reviewer-info">
+                        <h4>Anita T.</h4>
+                        <span>SEO Specialist</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Finally, a tool that actually bypasses GPTZero and other detectors! The humanized content reads naturally and has improved my SEO rankings significantly."</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">DK</div>
+                    <div class="reviewer-info">
+                        <h4>David K.</h4>
+                        <span>Freelance Writer</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"I was skeptical at first, but the results speak for themselves. My workflow is so much faster now. I use AI for drafting and HUMANDUB for polishing. Perfect combination!"</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">PM</div>
+                    <div class="reviewer-info">
+                        <h4>Priya M.</h4>
+                        <span>Business Owner</span>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Our company creates a lot of product descriptions. This tool helps us maintain consistency while scaling content production. The AI detector feature is also very accurate."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">HUMANDUB</div>
+            <p>Transform AI content into human-like writing with 99% accuracy</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">How It Works</a>
+                <a href="#">Pricing</a>
+                <a href="#">Contact</a>
+                <a onclick="openTermsModal()">Privacy Policy</a>
+                <a onclick="openTermsModal()">Terms of Service</a>
+            </div>
+            <p class="copyright">© 2026 HUMANDUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-icon">💳</div>
+            <h2>Upgrade to Pro</h2>
+            <p>Unlock unlimited access to all features</p>
+            <div class="price-tag">₹199<span>/month</span></div>
+            <ul style="text-align: left; margin: 1rem 0; color: var(--gray-600); font-size: 0.9rem;">
+                <li style="margin-bottom: 0.5rem;">✓ Unlimited words processing</li>
+                <li style="margin-bottom: 0.5rem;">✓ 99% accuracy AI detector</li>
+                <li style="margin-bottom: 0.5rem;">✓ Priority support</li>
+                <li>✓ All file formats supported</li>
+            </ul>
+            <button class="pay-btn" id="payBtn" onclick="processPayment()">Pay Now with Razorpay/UPI</button>
+            <a class="cancel-link" onclick="closePaymentModal()">No thanks, I'll stick with free</a>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content terms-modal">
+            <h2>Terms and Conditions – HUMANDUB</h2>
+            <div class="terms-content">
+                <p>By using HUMANDUB, you agree to comply with these Terms and Conditions.</p>
+                
+                <h3>1. Service Description</h3>
+                <p>HUMANDUB provides AI text humanization and AI detection services through a subscription model. While we aim to provide accurate results, AI outputs may vary and are not guaranteed to be 100% accurate. Users are responsible for reviewing and using the generated content appropriately.</p>
+                
+                <h3>2. Acceptable Use</h3>
+                <p>Users agree not to use the platform for illegal, harmful, or abusive purposes. Copying, reselling, or attempting to exploit the platform is strictly prohibited.</p>
+                
+                <h3>3. Subscription and Billing</h3>
+                <p>Subscriptions are billed monthly at ₹199/month and may renew automatically unless canceled by the user. Users can cancel their subscription at any time through their account settings.</p>
+                
+                <h3>4. Data Privacy</h3>
+                <p>We may temporarily store user content to improve service performance but do not sell personal data to third parties. All data is processed in accordance with our Privacy Policy.</p>
+                
+                <h3>5. Account Termination</h3>
+                <p>HUMANDUB reserves the right to suspend or terminate accounts that violate these terms or engage in misuse of the platform.</p>
+                
+                <h3>6. Limitation of Liability</h3>
+                <p>We are not liable for any losses, damages, or consequences resulting from the use of our services. Users assume all responsibility for their use of the platform.</p>
+                
+                <h3>7. Contact Information</h3>
+                <p>For support or inquiries, please contact us via the official website contact page.</p>
+            </div>
+            <button class="close-terms" onclick="closeTermsModal()">I Understand</button>
+        </div>
+    </div>
+
+    <script>
+        // State Variables
+        let currentMode = 'humanize';
+        let wordLimit = 250;
+        let isPro = false;
+        let currentWordCount = 0;
+
+        // DOM Elements
+        const inputText = document.getElementById('inputText');
+        const wordCountDisplay = document.getElementById('wordCount');
+        const resultBox = document.getElementById('resultBox');
+        const resultContent = document.getElementById('resultContent');
+        const resultTitle = document.getElementById('resultTitle');
+        const loader = document.getElementById('loader');
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const btnText = document.getElementById('btnText');
+
+        // Templates
+        const templates = {
+            academic: "As an emerging field of study, artificial intelligence continues to reshape various aspects of modern society. The rapid advancement of machine learning algorithms has led to significant improvements in natural language processing, computer vision, and robotics. However, these developments also raise important ethical questions regarding privacy, employment, and the future of human-machine interaction.",
+            blog: "In today's digital age, content creation has become more accessible than ever before. With the rise of AI writing tools, anyone can produce high-quality articles, blog posts, and social media content in a matter of minutes. But how do we ensure that our content stands out from the crowd? The answer lies in combining AI efficiency with human creativity and authenticity.",
+            business: "Dear valued client, I hope this email finds you well. I wanted to follow up on our previous discussion regarding the upcoming project timeline. Our team has been working diligently to ensure that all deliverables meet your expectations. Please let us know if you have any questions or concerns that we can address.",
+            social: "Excited to share some big news with all of you! 🚀 After months of hard work and dedication, we're finally launching our new product line. This has been an incredible journey, and we couldn't have done it without your support. Stay tuned for more updates coming soon!",
+            product: "I recently purchased the new wireless headphones and I have to say, I'm thoroughly impressed. The sound quality is exceptional, with rich bass and crystal clear highs. The battery life exceeds expectations, lasting over 30 hours on a single charge. The comfort level is perfect for long listening sessions.",
+            creative: "The old lighthouse stood tall against the crashing waves, its beam cutting through the darkness like a sword of light. For generations, it had guided sailors safely to shore, a beacon of hope in the vast, unpredictable ocean. Tonight, as the storm raged around it, the lighthouse keeper knew that his vigilance would once again make the difference between safety and tragedy."
+        };
+
+        // Template Selection
+        function useTemplate(templateName) {
+            inputText.value = templates[templateName];
+            inputText.dispatchEvent(new Event('input'));
+            document.getElementById('tool').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tab Switching
+        function switchTab(mode, event) {
+            currentMode = mode;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.tab-btn').classList.add('active');
+
+            if(mode === 'humanize') {
+                inputText.placeholder = "Paste your AI-generated text here to humanize it...";
+                btnText.innerText = "Humanize Text";
+                resultTitle.innerText = "Humanized Output";
+            } else {
+                inputText.placeholder = "Paste any text here to check if it was written by AI...";
+                btnText.innerText = "Detect AI";
+                resultTitle.innerText = "AI Detection Result";
+            }
+            
+            resultBox.style.display = 'none';
+        }
+
+        // Word Count
+        inputText.addEventListener('input', function() {
+            const text = this.value.trim();
+            currentWordCount = text ? text.split(/\s+/).length : 0;
+            
+            if (isPro) {
+                wordCountDisplay.innerHTML = '<span class="count">' + currentWordCount + '</span> / Unlimited words (Pro)';
+                wordCountDisplay.style.color = 'var(--secondary)';
+            } else {
+                wordCountDisplay.innerHTML = '<span class="count">' + currentWordCount + '</span> / ' + wordLimit + ' words used';
+                
+                if (currentWordCount > wordLimit) {
+                    wordCountDisplay.classList.add('limit-exceeded');
+                    wordCountDisplay.innerHTML += ' - <a href="#" onclick="openPaymentModal(); return false;" style="color: #EF4444;">Upgrade to Pro</a>';
+                } else {
+                    wordCountDisplay.classList.remove('limit-exceeded');
+                }
+            }
+        });
+
+        // File Upload - Drag and Drop
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', function() {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                handleFile(this.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const fileName = file.name.toLowerCase();
+            const isValid = fileName.endsWith('.docx') || fileName.endsWith('.pdf') || fileName.endsWith('.doc') || fileName.endsWith('.txt');
+
+            if (!isValid) {
+                alert('Please upload a valid file (DOCX, PDF, or Word file)');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert('File size must be less than 10MB');
+                return;
+            }
+
+            // Show loading
+            dropZone.innerHTML = '<div class="loader" style="display: block;"></div><p>Reading file...</p>';
+
+            // Simulate file reading
+            setTimeout(function() {
+                inputText.value = "[Content from " + file.name + "]\n\nThis is sample content extracted from your uploaded file. In a production environment, this would contain the actual text from your " + file.name + " file.\n\nThe file has been successfully uploaded and is ready for processing.";
+                inputText.dispatchEvent(new Event('input'));
+                
+                dropZone.innerHTML = '<div class="upload-icon">✅</div><div class="upload-text"><strong>' + file.name + '</strong><span>Click to upload a different file</span></div>';
+            }, 1500);
+        }
+
+        // Clear Text
+        function clearText() {
+            inputText.value = '';
+            inputText.dispatchEvent(new Event('input'));
+            resultBox.style.display = 'none';
+        }
+
+        // Process Text
+        async function processText() {
+
+    const text = inputText.value.trim();
+
+    if (!text) {
+        alert("Please enter text");
+        return;
+    }
+
+    loader.style.display = 'block';
+
+    resultBox.style.display = 'none';
+
+    try {
+
+        const response = await fetch('/api/humanize', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                text: text
+            })
+
+        });
+
+        const data = await response.json();
+
+        loader.style.display = 'none';
+
+        resultBox.style.display = 'block';
+
+        resultTitle.innerText = "Humanized Output";
+
+        resultContent.innerHTML = `
+            <p style="line-height:1.8;">
+                ${data.result}
+            </p>
+        `;
+
+    } catch (error) {
+
+        loader.style.display = 'none';
+
+        alert("Something went wrong");
+
+    }
+}
+
+        // Payment Modal Functions
+        function openPaymentModal() {
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function processPayment() {
+            const payBtn = document.getElementById('payBtn');
+            payBtn.innerText = "Processing...";
+            payBtn.disabled = true;
+
+            setTimeout(function() {
+                isPro = true;
+                wordLimit = 999999;
+                closePaymentModal();
+                
+                alert("Payment Successful! You now have Unlimited Access!");
+                
+                wordCountDisplay.innerHTML = '<span class="count">' + currentWordCount + '</span> / Unlimited words (Pro)';
+                wordCountDisplay.style.color = 'var(--secondary)';
+                
+                payBtn.innerText = "Pay Now with Razorpay/UPI";
+                payBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Terms Modal Functions
+        function openTermsModal() {
+            document.getElementById('termsModal').style.display = 'flex';
+        }
+
+        function closeTermsModal() {
+            document.getElementById('termsModal').style.display = 'none';
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const paymentModal = document.getElementById('paymentModal');
+            const termsModal = document.getElementById('termsModal');
+            
+            if (event.target === paymentModal) {
+                closePaymentModal();
+            }
+            if (event.target === termsModal) {
+                closeTermsModal();
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
